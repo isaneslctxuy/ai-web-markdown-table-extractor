@@ -1,0 +1,18 @@
+{
+  "name": "ai-web-markdown-table-extractor",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Ultra-fast, low-cost HTTP + Cheerio Apify Actor that converts any public webpage or docs site into token-optimized Markdown, structured JSON tables, JSON-LD metadata, and RAG-ready chunks for AI agents & MCP.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test tests/extractor.test.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.6",
+    "cheerio": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
