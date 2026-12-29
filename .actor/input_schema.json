@@ -1,0 +1,66 @@
+{
+  "title": "AI-Ready Web-to-Markdown & Table Extractor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "description": "One or more public URLs to extract into clean Markdown, JSON tables, and RAG chunks.",
+      "editor": "requestListSources",
+      "prefill": [
+        { "url": "https://example.com" }
+      ]
+    },
+    "maxPages": {
+      "title": "Max Pages to Crawl",
+      "type": "integer",
+      "description": "Maximum number of pages to extract per run (set to 1 for single-page extraction).",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 500
+    },
+    "sameDomainOnly": {
+      "title": "Stay on Same Domain",
+      "type": "boolean",
+      "description": "When maxPages > 1, only follow internal links matching the starting hostname.",
+      "default": true
+    },
+    "includeTables": {
+      "title": "Extract Structured JSON Tables",
+      "type": "boolean",
+      "description": "Parse all HTML <table> elements into structured headers + row objects alongside Markdown.",
+      "default": true
+    },
+    "includeChunks": {
+      "title": "Split Into RAG Chunks",
+      "type": "boolean",
+      "description": "Split cleaned Markdown into overlapping chunks sized for vector databases & LLM prompts.",
+      "default": true
+    },
+    "chunkSizeTokens": {
+      "title": "Target Chunk Size (Tokens)",
+      "type": "integer",
+      "description": "Approximate token budget per RAG chunk.",
+      "default": 500,
+      "minimum": 100,
+      "maximum": 4000
+    },
+    "concurrency": {
+      "title": "Concurrency",
+      "type": "integer",
+      "description": "Number of simultaneous lightweight HTTP fetches.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "description": "Optional Apify Proxy settings (off by default to keep compute & proxy costs near $0).",
+      "editor": "proxy",
+      "default": { "useApifyProxy": false }
+    }
+  },
+  "required": ["startUrls"]
+}
