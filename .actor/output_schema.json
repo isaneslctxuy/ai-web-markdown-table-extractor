@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "AI-Ready Extracted Pages Output",
+  "description": "Access extracted clean Markdown, structured JSON tables, JSON-LD metadata, and RAG-ready chunks from the default dataset.",
+  "type": "object",
+  "properties": {
+    "overview": {
+      "type": "string",
+      "title": "Overview Table",
+      "description": "Summary view with URL, title, token count, token savings %, table count, and chunk count.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "fullDatasetJson": {
+      "type": "string",
+      "title": "Full JSON Dataset (Markdown + Tables + RAG Chunks)",
+      "description": "Complete JSON output for AI agents, MCP tools, LangChain, and n8n pipelines.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=json"
+    }
+  }
+}
