@@ -1,0 +1,29 @@
+{
+  "actorSpecification": 1,
+  "name": "ai-web-markdown-table-extractor",
+  "title": "AI-Ready Web-to-Markdown & Structured Table Extractor (RAG / MCP)",
+  "description": "Ultra-fast HTTP + Cheerio extractor converting webpages and docs into clean, token-optimized Markdown, structured JSON tables, JSON-LD entities, and RAG chunks.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Extracted AI-Ready Pages",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": ["url", "title", "estimatedTokens", "tokenSavingsPct", "tableCount", "chunkCount", "statusCode"]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      }
+    }
+  }
+}
