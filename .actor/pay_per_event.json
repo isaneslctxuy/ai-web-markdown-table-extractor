@@ -1,0 +1,12 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor Run Start",
+    "eventDescription": "Charged once when an Actor run initializes.",
+    "eventPriceUsd": 0.0005
+  },
+  "page-extracted": {
+    "eventTitle": "Page Extracted to AI Markdown & JSON",
+    "eventDescription": "Charged per successfully extracted webpage (clean Markdown + JSON tables + RAG chunks).",
+    "eventPriceUsd": 0.002
+  }
+}
